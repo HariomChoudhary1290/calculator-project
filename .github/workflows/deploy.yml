@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy Static Site
 
 on:
   push:
@@ -6,29 +6,24 @@ on:
       - main
 
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: write
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Build Docker image
-        run: docker build -t compound-interest-calculator .
+        run: docker build -t app .
 
-      - name: Copy build files
+      - name: Extract static files
         run: |
-          mkdir -p ./output
-          docker run --rm \
-            -v $(pwd)/output:/output \
-            compound-interest-calculator \
-            cp /usr/share/nginx/html/index.html /output/index.html
+          docker create --name temp app
+          docker cp temp:/usr/share/nginx/html ./site
+          docker rm temp
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
+          publish_dir: ./site
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./output
