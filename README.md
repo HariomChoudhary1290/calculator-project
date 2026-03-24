@@ -69,3 +69,4 @@ compound-interest-calculator/
 **Rahul Likhar**  
 Remote Support Engineer → DevOps Engineer (in transition)  
 [GitHub](https://github.com/rahullikhar) • [LinkedIn](https://www.linkedin.com/in/rahullikhar)
+# calculator-project
